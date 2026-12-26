@@ -1,4 +1,10 @@
+
+
 \# Splunk SOC Home Lab
+
+
+
+A hands-on Security Operations Center (SOC) home lab built using Splunk Enterprise, Windows 11, and Kali Linux. This project demonstrates centralized log collection, security monitoring, threat intelligence integration, and incident investigation.
 
 
 
@@ -6,11 +12,11 @@
 
 
 
-A hands-on Security Operations Center (SOC) home lab built using Splunk Enterprise, Windows 11 and Kali Linux.
+The objective of this project is to build a practical SOC environment that collects logs from multiple operating systems, monitors security events, identifies suspicious activity, and enriches indicators of compromise (IOCs) using threat intelligence sources.
 
 
 
-The project focuses on centralized log collection, threat intelligence integration, security monitoring and incident investigation.
+The lab is designed to demonstrate practical SOC Level 1 skills, including log analysis, SIEM operations, detection engineering, and incident investigation.
 
 
 
@@ -18,15 +24,39 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-\- \*\*Windows 11:\*\* Host machine running Splunk Enterprise.
+| Component | Description |
 
-\- \*\*Kali Linux:\*\* Virtual machine running in Oracle VirtualBox.
+|---|---|
 
-\- \*\*VirtualBox Networking:\*\* Bridged Adapter.
+| SIEM Platform | Splunk Enterprise |
 
-\- \*\*Splunk Receiving Port:\*\* TCP 9997.
+| Host Operating System | Windows 11 |
 
-\- \*\*Splunk HEC:\*\* HTTP Event Collector on TCP 8088.
+| Virtual Machine | Kali Linux |
+
+| Virtualization | Oracle VirtualBox |
+
+| Network Mode | Bridged Adapter |
+
+| Splunk Receiving Port | TCP 9997 |
+
+| Splunk HEC Port | TCP 8088 |
+
+
+
+\### Architecture Overview
+
+
+
+\- Windows 11 runs Splunk Enterprise.
+
+\- Kali Linux runs as a virtual machine in Oracle VirtualBox.
+
+\- Universal Forwarder will forward Kali Linux logs to Splunk.
+
+\- HTTP Event Collector (HEC) will receive custom application and threat intelligence events.
+
+\- AlienVault OTX and VirusTotal will provide threat intelligence enrichment.
 
 
 
@@ -34,13 +64,31 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-\- Windows Security, System and Application Event Logs.
+\### Windows Logs
 
-\- Kali Linux authentication and system logs.
+\- Windows Security Event Logs
 
-\- AlienVault OTX threat intelligence.
+\- Windows System Event Logs
 
-\- VirusTotal IOC reputation information.
+\- Windows Application Event Logs
+
+
+
+\### Kali Linux Logs
+
+\- Authentication logs
+
+\- System logs
+
+\- Security-related events
+
+
+
+\### Threat Intelligence
+
+\- AlienVault Open Threat Exchange (OTX)
+
+\- VirusTotal
 
 
 
@@ -56,11 +104,11 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 | kali\_logs | Kali Linux logs |
 
-| threat\_intel | AlienVault OTX and VirusTotal data |
+| threat\_intel | Threat intelligence events |
 
 
 
-\## 5. Technologies Used
+\## 5. Technologies and Tools
 
 
 
@@ -74,13 +122,13 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 \- Kali Linux
 
-\- Python
-
-\- REST APIs
+\- Oracle VirtualBox
 
 \- AlienVault OTX API
 
 \- VirusTotal API
+
+\- Python
 
 \- SPL (Search Processing Language)
 
@@ -92,51 +140,33 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-\### Completed
+| Task | Status |
 
+|---|---|
 
+| Install Splunk Enterprise | Completed |
 
-\- Installed Splunk Enterprise on Windows 11.
+| Configure Windows log collection | Completed |
 
-\- Configured Splunk receiving port 9997.
+| Create Splunk indexes | Completed |
 
-\- Created Windows and Kali indexes.
+| Configure Splunk receiving port | Completed |
 
-\- Configured Windows Event Log collection.
+| Set up GitHub repository | Completed |
 
-\- Successfully verified Windows logs in Splunk.
+| Configure Kali Linux log forwarding | Planned |
 
-\- Configured Git local repository.
+| Configure HTTP Event Collector | Planned |
 
+| Integrate AlienVault OTX | Planned |
 
+| Integrate VirusTotal | Planned |
 
-\### In Progress
+| Create SOC dashboards | Planned |
 
+| Develop SPL detection rules | Planned |
 
-
-\- HEC configuration and testing.
-
-\- GitHub repository setup and documentation.
-
-
-
-\### Planned
-
-
-
-\- Configure Kali Linux log forwarding using Universal Forwarder.
-
-\- Enable HEC on port 8088.
-
-\- Integrate AlienVault OTX API.
-
-\- Integrate VirusTotal API for IOC enrichment.
-
-\- Develop SPL detection queries.
-
-\- Perform security event simulations and investigations.
-
-\- Build SOC monitoring dashboards.
+| Perform incident investigations | Planned |
 
 
 
@@ -144,17 +174,19 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-\- Centralize Windows and Linux security logs.
+1\. Centralize logs from Windows and Kali Linux.
 
-\- Integrate external threat intelligence sources.
+2\. Monitor authentication and system activity.
 
-\- Enrich indicators of compromise (IOCs).
+3\. Identify suspicious events through SPL searches.
 
-\- Investigate security events using SPL.
+4\. Integrate threat intelligence feeds.
 
-\- Develop security monitoring dashboards.
+5\. Enrich suspicious IP addresses, domains, and file hashes.
 
-\- Document configurations, detections and investigations.
+6\. Develop security dashboards and detection rules.
+
+7\. Practice SOC investigation and incident response workflows.
 
 
 
@@ -162,13 +194,15 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-\- Protect API keys and HEC tokens.
+\- API keys and authentication credentials must never be committed to GitHub.
 
-\- Never commit credentials or sensitive configuration files to GitHub.
+\- Sensitive configuration files should be excluded using `.gitignore`.
 
-\- Restrict network access to Splunk receiving ports.
+\- Use environment variables for API credentials.
 
-\- Perform security testing only in authorized environments.
+\- Sanitize screenshots before publishing them.
+
+\- Keep the lab isolated and use authorized testing environments.
 
 
 
@@ -176,5 +210,15 @@ The project focuses on centralized log collection, threat intelligence integrati
 
 
 
-This project is an educational SOC home lab designed for learning SIEM administration, threat intelligence integration and security monitoring.
+This project is developed for educational purposes and hands-on cybersecurity learning. All security testing is performed in authorized lab environments.
+
+
+
+\## 10. Project Repository
+
+
+
+GitHub: https://github.com/wyshnav/splunk-soc-home-lab
+
+
 
